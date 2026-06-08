@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OsOs - Lost Passion</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #050507;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-y: auto;
+            position: relative;
+            padding: 40px 0;
+            /* منع تحديد النصوص في الصفحة بأكملها */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* حاوية الخلفية الشاملة */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(10px); 
+            -webkit-filter: blur(10px);
+            transform: scale(1.1);
+        }
+
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 1;
+            transition: opacity 2s ease-in-out;
+            z-index: 2;
+        }
+
+        .bg-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .bg-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+        }
+
+        .bg-slide.active { opacity: 1; }
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 3;
+        }
+
+        .rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* الكارت الزجاجي */
+        .main-card {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02); 
+            padding: 40px 50px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            max-width: 800px;
+            width: 90%;
+            margin: auto;
+        }
+
+        .brand {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            color: #ff4757;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
+        }
+
+        h1 { font-size: 2.8rem; margin: 0 0 10px 0; font-weight: 800; color: #ffffff; }
+
+        .water-date {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: rgba(255, 71, 87, 0.2);
+            background-image: url('https://i.ibb.co/6wX7t4K/water-wave.png');
+            background-repeat: repeat-x;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: waveAnimation 4s linear infinite, glowPulse 3s ease-in-out infinite alternate;
+            margin-bottom: 25px;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        @keyframes waveAnimation { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+        @keyframes glowPulse { 0% { text-shadow: 0 0 10px rgba(255, 71, 87, 0.3); color: #ff4757; } 100% { text-shadow: 0 0 25px rgba(255, 71, 87, 0.8); color: #ff6b81; } }
+
+        .counter-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .box {
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 3px solid #ff4757;
+            border-radius: 12px;
+            padding: 15px 12px;
+            min-width: 95px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .digits {
+            font-size: 2.8rem;
+            font-weight: 900;
+            font-family: 'Consolas', monospace;
+            color: #ff4757;
+            text-shadow: 0 0 20px rgba(255, 71, 87, 0.6);
+            display: block;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .unit { font-size: 0.85rem; color: #e0e0e0; font-weight: 600; }
+
+        .deep-message {
+            font-size: 1.1rem;
+            color: #ffffff;
+            line-height: 1.8;
+            max-width: 550px;
+            margin: 0 auto 15px auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+
+        .sub-messages-container {
+            min-height: 70px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sub-message {
+            font-size: 1.1rem;
+            color: #ff6b81;
+            font-style: italic;
+            line-height: 1.6;
+            max-width: 550px;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: none;
+            text-shadow: 0 0 10px rgba(255, 71, 87, 0.2);
+        }
+
+        .sub-message.show {
+            display: block;
+            opacity: 1;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 25px;
+        }
+
+        .tab-btn {
+            background: #ff4757;
+            border: 1px solid #ff4757;
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(255, 71, 87, 0.6);
+        }
+
+        /* تعديل حاوية الجاليري لتكون مخفية في البداية وبها حماية */
+        .gallery-container {
+            position: relative;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 1s ease-out; /* حركة فتح ناعمة للألبوم */
+        }
+
+        .gallery-container.open {
+            max-height: 1000px; /* تفتح لتستوعب الصور */
+        }
+
+        .gallery-album {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 15px;
+            padding: 10px 0;
+        }
+
+        .photo-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            cursor: default;
+            pointer-events: auto;
+        }
+
+        .photo-card:hover {
+            transform: scale(1.05);
+            border-color: #ff4757;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* منع سحب الصورة بالماوس */
+            pointer-events: none; 
+            -webkit-user-drag: none;
+        }
+
+        .audio-hint { font-size: 0.8rem; color: rgba(255, 71, 87, 0.8); margin-top: 25px; user-select: none; }
+    </style>
+</head>
+<body oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+
+<div class="bg-container">
+    <video id="bgVideo" class="video-background" autoplay muted playsinline>
+        <source src="bg-video.mp4" type="video/mp4">
+    </video>
+    <div class="bg-slider">
+        <div class="bg-slide active" style="background-image: url('bg1.jpg');"></div>
+        <div class="bg-slide" style="background-image: url('bg2.jpg');"></div>
+        <div class="bg-slide" style="background-image: url('bg3.jpg');"></div>
+        <div class="bg-slide" style="background-image: url('bg4.jpg');"></div>
+    </div>
+    <div class="bg-overlay"></div>
+</div>
+
+<canvas class="rain" id="rainCanvas"></canvas>
+<audio id="bgMusic" src="song.mp3" loop></audio>
+
+<div class="main-card">
+    <div class="brand">PROJECT: BURNOUT</div>
+    <h1>OsOs فاقد الشغف 🖤</h1>
+    
+    <div class="water-date">13 . 03 . 2025</div>
+    
+    <div class="counter-grid">
+        <div class="box"><span id="d" class="digits">000</span><span class="unit">أيام (Days)</span></div>
+        <div class="box"><span id="h" class="digits">00</span><span class="unit">ساعات (Hours)</span></div>
+        <div class="box"><span id="m" class="digits">00</span><span class="unit">دقائق (Mins)</span></div>
+        <div class="box"><span id="s" class="digits">00</span><span class="unit">ثواني (Secs)</span></div>
+    </div>
+
+    <div class="deep-message">
+        بجد ما فيش حاجة قادرة تواسي أو تعبّر عن كمية التعب والإنطفاء اللي الواحد حاسس بيهم في الوقت ده.. مجرد عَدّاد بيسجّل استنزاف الروح ثانية ورا ثانية.. ولحد دلوقتي لسه بنقاوم وعايشين.
+    </div>
+
+    <div class="sub-messages-container">
+        <div class="sub-message show">"العمر اللي عشته معاكي ماكانش مجرد وقت بيعدي.. أنتي كنتي حياتي كلها."</div>
+        <div class="sub-message">"عمري ما نسيتك، ولا هييجي اليوم اللي أنساكي فيه، ولا عرفت الخيانة ولا هعرفها في يوم."</div>
+        <div class="sub-message">"أنتي علطول على بالي ومبتغيبـيش عن تفكيري ثانية واحدة.."</div>
+        <div class="sub-message">"لسه لغاية دلوقتي بندّه عليكي وبدور في كل مكان عليكي، وباب قلبي هيفضل مفتوح ومستني.."</div>
+        <div class="sub-message">"مستني في أي وقت، ومستني منك بس لو نص إشارة."</div>
+    </div>
+
+    <div class="category-tabs">
+        <button class="tab-btn" id="toggleGalleryBtn">💔 الذكريات</button>
+    </div>
+
+    <div class="gallery-container" id="galleryContainer">
+        <div id="memories" class="gallery-album">
+            <div class="photo-card"><img src="fav1.jpg" alt="ذكريات 1"></div>
+            <div class="photo-card"><img src="fav2.jpg" alt="ذكريات 2"></div>
+            <div class="photo-card"><img src="fav3.jpg" alt="ذكريات 3"></div>
+            <div class="photo-card"><img src="fav4.jpg" alt="ذكريات 4"></div>
+            <div class="photo-card"><img src="fav5.jpg" alt="ذكريات 5"></div>
+            <div class="photo-card"><img src="fav6.jpg" alt="ذكريات 6"></div>
+        </div>
+    </div>
+
+    <div class="audio-hint" id="audioBtn">انقر في أي مكان للشعور بالأجواء كاملة (الموسيقى) 🎵</div>
+</div>
+
+<script>
+    // 1. العداد تصاعدي من تاريخ فقدان الشغف
+    const startTime = new Date('2025-03-13T00:00:00').getTime();
+    function runCounter() {
+        const now = new Date().getTime(); 
+        const diff = now - startTime;
+        const safeDiff = diff > 0 ? diff : 0;
+
+        const days = Math.floor(safeDiff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((safeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((safeDiff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((safeDiff % (1000 * 60)) / 1000);
+        
+        document.getElementById('d').innerHTML = days;
+        document.getElementById('h').innerHTML = hours < 10 ? '0' + hours : hours;
+        document.getElementById('m').innerHTML = minutes < 10 ? '0' + minutes : minutes;
+        document.getElementById('s').innerHTML = seconds < 10 ? '0' + seconds : seconds;
+    }
+    setInterval(runCounter, 1000); 
+    runCounter();
+
+    // 2. نظام تشغيل العبارات بالتبادل التلقائي
+    const msgElements = document.querySelectorAll('.sub-message');
+    let currentMsgIndex = 0;
+
+    setInterval(() => {
+        msgElements[currentMsgIndex].style.opacity = '0';
+        setTimeout(() => {
+            msgElements[currentMsgIndex].classList.remove('show');
+            currentMsgIndex = (currentMsgIndex + 1) % msgElements.length;
+            msgElements[currentMsgIndex].classList.add('show');
+            setTimeout(() => {
+                msgElements[currentMsgIndex].style.opacity = '1';
+            }, 50);
+        }, 1000);
+    }, 6000);
+
+    // 3. كود تشغيل وإخفاء ألبوم الصور بالضغط على الزرار
+    const toggleBtn = document.getElementById('toggleGalleryBtn');
+    const galleryContainer = document.getElementById('galleryContainer');
+
+    toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation(); // يمنع تداخل الضغطات مع تشغيل الصوت
+        galleryContainer.classList.toggle('open');
+    });
+
+    // 4. تشغيل الموسيقى عند أول ضغطة
+    document.body.addEventListener('click', function() {
+        const audio = document.getElementById('bgMusic'); 
+        audio.play().then(() => {
+            document.getElementById('audioBtn').innerText = "الموسيقى تعمل في الخلفية الآن.. 🎼";
+        }).catch(e => console.log("Audio presentation blocked"));
+    }, { once: true });
+
+    // 5. تقليب الخلفيات بسلاسة مع دعم الأمان (Fallback)
+    const video = document.getElementById('bgVideo');
+    const slides = document.querySelectorAll('.bg-slide');
+    let currentSlide = 0;
+    let sliderInterval;
+
+    function startImageSlider() {
+        if (sliderInterval) return;
+        video.style.opacity = '0';
+        setTimeout(() => { video.style.display = 'none'; }, 2000);
+        
+        sliderInterval = setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 5000);
+    }
+
+    video.onended = startImageSlider;
+    video.onerror = startImageSlider;
+    setTimeout(() => {
+        if (video.currentTime === 0) startImageSlider();
+    }, 4000);
+
+    // 6. نظام المطر المحسن (Rain System)
+    const canvas = document.getElementById('rainCanvas'); 
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    const maxDrops = 100; 
+    const drops = [];
+
+    function resizeCanvas() {
+        width = canvas.width = window.innerWidth; 
+        height = canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    for (let i = 0; i < maxDrops; i++) { 
+        drops.push({ 
+            x: Math.random() * window.innerWidth, 
+            y: Math.random() * window.innerHeight, 
+            len: Math.random() * 15 + 10, 
+            speed: Math.random() * 4 + 4 
+        }); 
+    }
+
+    function drawRain() {
+        ctx.clearRect(0, 0, width, height); 
+        ctx.strokeStyle = 'rgba(255, 71, 87, 0.15)'; 
+        ctx.lineWidth = 1;
+        
+        for (let i = 0; i < maxDrops; i++) {
+            const d = drops[i]; 
+            ctx.beginPath(); 
+            ctx.moveTo(d.x, d.y); 
+            ctx.lineTo(d.x, d.y + d.len); 
+            ctx.stroke(); 
+            
+            d.y += d.speed; 
+            if (d.y > height) { 
+                d.y = -d.len; 
+                d.x = Math.random() * width; 
+            } 
+        } 
+        requestAnimationFrame(drawRain);
+    }
+    drawRain();
+
+    // 7. حماية إضافية من الجافا سكريبت لمنع فتح الـ DevTools (Inspect Element) عن طريق الكيبورد
+    document.addEventListener('keydown', function(e) {
+        if (e.keyCode == 123) { // منع F12
+            e.preventDefault();
+            return false;
+        }
+        if (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74 || e.keyCode == 67)) { // منع Ctrl+Shift+I/J/C
+            e.preventDefault();
+            return false;
+        }
+        if (e.ctrlKey && (e.keyCode == 83 || e.keyCode == 85)) { // منع Ctrl+S (حفظ الصفحة) و Ctrl+U (رؤية السورس كود)
+            e.preventDefault();
+            return false;
+        }
+    });
+</script>
+
+</body>
+</html>
